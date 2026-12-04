@@ -3,12 +3,6 @@ declare(strict_types=1);
 
 const DB_FILE = __DIR__ . '/db/users.txt';
 
-/**
- * Фильтрует и очищает входную строку.
- *
- * @param string $value Входная строка
- * @return string Очищенная строка
- */
 function sanitizeInput(string $value): string
 {
 	$value = trim($value);
@@ -16,13 +10,6 @@ function sanitizeInput(string $value): string
 	return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
 
-/**
- * Добавляет нового пользователя в файл базы данных.
- *
- * @param string $fname Имя
- * @param string $lname Фамилия
- * @return void
- */
 function addUserToFile(string $fname, string $lname): void
 {
 	if (!is_dir(__DIR__ . '/db')) {
